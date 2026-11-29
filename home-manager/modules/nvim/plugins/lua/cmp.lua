@@ -6,13 +6,18 @@ table.insert(plugins, {
   config = function()
     require("blink.cmp").setup({
       keymap = {
-        preset = "default",
+        preset = "none",
+        ["<C-p>"] = { "select_prev", "fallback_to_mappings" },
+        ["<C-n>"] = { "select_next", "fallback_to_mappings" },
+
         ["<Tab>"] = { "accept", "snippet_forward", "fallback" },
-        ["<enter>"] = { "show_documentation", "hide_documentation", "fallback" },
-        ["<C-y>"] = { "fallback" },
-        ["<C-k>"] = { "show_signature", "hide_signature", "fallback" },
-        ["<C-u>"] = { "scroll_signature_up", "scroll_documentation_up", "fallback" },
-        ["<C-d>"] = { "scroll_signature_down", "scroll_documentation_down", "fallback" },
+        ["<S-Tab>"] = { "snippet_backward", "fallback" },
+
+        ["<C-z>"] = { "show_documentation", "hide_documentation", "fallback" },
+        ["<C-s>"] = { "show_signature", "hide_signature", "fallback" },
+
+        ["<C-b>"] = { "scroll_signature_up", "scroll_documentation_up", "fallback" },
+        ["<C-f>"] = { "scroll_signature_down", "scroll_documentation_down", "fallback" },
       },
       completion = {
         keyword = { range = "full" }, -- use text ahead of cursor for completion
