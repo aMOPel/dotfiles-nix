@@ -108,12 +108,7 @@
           '';
           nativeBuildInputs =
             # filter default treefmt package, so it doesn't override global
-            builtins.filter (
-              pkg:
-              builtins.elem (lib.getName pkg) [
-                "treefmt"
-              ]
-            ) pre-commit.pre-commit-check.enabledPackages;
+            builtins.filter (pkg: pkg.name != "treefmt") pre-commit.pre-commit-check.enabledPackages;
         };
         hmShell = pkgs.mkShellNoCC {
           packages = [

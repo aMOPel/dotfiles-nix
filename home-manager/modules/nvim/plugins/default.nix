@@ -102,6 +102,7 @@ in
     # giveitashot
     # TODO: look at minimax distro https://github.com/nvim-mini/MiniMax
     # TODO: look at lazyvim distro https://github.com/LazyVim/LazyVim
+    # TODO: fix bug with `Sf` vim-shot-f
   ];
 
   extraConfig =

@@ -23,10 +23,6 @@ g = {
     filetype = {},
     custom_linter = {},
   },
-  formatter = {
-    filetype = {},
-    on_save = {},
-  },
   dap = {
     filetype = {},
   },

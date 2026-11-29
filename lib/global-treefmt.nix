@@ -119,7 +119,6 @@ let
       elif [[ -f "./treefmt.toml" ]]; then
         config_file="./treefmt.toml";
       fi
-      echo "INFO: using config $config_file";
       exec ${config.package}/bin/treefmt \
         --config-file="$config_file" \
         --tree-root-file="${config.projectRootFile}" \

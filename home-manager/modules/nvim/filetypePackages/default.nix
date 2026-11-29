@@ -67,7 +67,6 @@ let
   packageKeys = [
     "lsps"
     "linters"
-    "formatters"
     "debuggers"
     "extraTools"
   ];
@@ -437,8 +436,6 @@ let
     nvim-lspconfig
     SchemaStore-nvim
     nvim-lint
-    # TODO: remove formatter, because treefmt makes it obsolete
-    formatter-nvim
 
     # treesitter
     nvim-treesitter
