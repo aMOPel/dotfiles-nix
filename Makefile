@@ -10,6 +10,10 @@ test:
 clean:
 	echo "not implemented"
 
+.PHONY: gc
+gc:
+	nix-collect-garbage -d
+
 .PHONY: hm-switch
 hm-switch:
 	nix develop --extra-experimental-features flakes --extra-experimental-features nix-command .#hmShell --command home-manager switch --flake .
