@@ -100,8 +100,6 @@ in
     qf-nvim
 
     # giveitashot
-    # add https://github.com/folke/snacks.nvim/blob/main/docs/bigfile.md
-    # add https://github.com/folke/snacks.nvim/blob/main/docs/scratch.md
     # TODO: look at minimax distro https://github.com/nvim-mini/MiniMax
     # TODO: look at lazyvim distro https://github.com/LazyVim/LazyVim
   ];

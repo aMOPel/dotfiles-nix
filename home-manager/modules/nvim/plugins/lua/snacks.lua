@@ -134,6 +134,9 @@ table.insert(plugins, {
   config = function()
     local Snacks = require("snacks")
     Snacks.setup({
+      bigfile = {
+        enabled = true,
+      },
       indent = {
         enabled = true,
         indent = {
