@@ -17,10 +17,54 @@ table.insert(plugins, {
 })
 
 table.insert(plugins, {
-  name = "lualine.nvim",
+  name = "mini.statusline",
   setup = function() end,
   config = function()
-    local function SessionStatus()
+    require("mini.git").setup()
+    require("mini.diff").setup({
+      view = {
+        style = "sign",
+        signs = { add = "", change = "", delete = "" },
+        priority = -1,
+      },
+      mappings = {
+        apply = nil,
+        reset = nil,
+        textobject = nil,
+        goto_first = nil,
+        goto_prev = nil,
+        goto_next = nil,
+        goto_last = nil,
+      },
+    })
+
+    local MiniStatusline = require("mini.statusline")
+    local MiniIcons = require("mini.icons")
+
+    local function color_str_with_count(str, icon_colors, prev_color)
+      for icon, highlight in pairs(icon_colors) do
+        str = str:gsub("(" .. vim.pesc(icon) .. "%d+)", "%%$" .. highlight .. "$%1%%#" .. prev_color .. "#")
+      end
+
+      return str .. " "
+    end
+
+    local function get_filename()
+      return "%t"
+    end
+
+    local function get_fileicon()
+      local icon, hl = MiniIcons.get("filetype", vim.bo.filetype)
+      return string.format("%%#%s#%s%%*", hl, icon)
+    end
+
+    local function get_location()
+      local line = vim.fn.line(".")
+      local col = vim.fn.charcol(".")
+      return string.format("%3d:%-2d", line, col)
+    end
+
+    local function get_session()
       local local_session = require("mini.sessions").detected["Session.vim"]
       local session_running = local_session ~= nil and local_session.type == "local"
       if session_running then
@@ -30,106 +74,92 @@ table.insert(plugins, {
       end
     end
 
-    require("lualine").setup({
-      options = {
-        theme = "onedark",
-        component_separators = { left = "", right = "" },
-        section_separators = { left = "", right = "" },
-      },
-      sections = {
-        lualine_a = { "mode" },
-        lualine_b = { "location" },
-        lualine_x = {
-          {
-            "diagnostics",
-            padding = 2,
-            sources = { "nvim_diagnostic" },
-            sections = { "error", "warn", "info", "hint" },
-            symbols = {
-              error = " ",
-              warn = " ",
-              info = " ",
-              hint = " ",
-            },
-            update_in_insert = false,
-            always_visible = false,
-          },
+    local function get_tabs()
+      local tabs = vim.api.nvim_list_tabpages()
+      local current = vim.api.nvim_get_current_tabpage()
+
+      local result = {}
+
+      for i, tab in ipairs(tabs) do
+        local hl = tab == current and "MiniStatuslineModeNormal" or "MiniStatuslineInactive"
+        table.insert(result, "%" .. i .. "T%#" .. hl .. "# " .. i .. " ")
+      end
+      table.insert(result, "%#TabLineFill#")
+
+      return table.concat(result, "")
+    end
+
+    local function get_content()
+      local mode, mode_hl = MiniStatusline.section_mode({ trunc_width = 0 })
+      local diagnostics = MiniStatusline.section_diagnostics({
+        trunc_width = 0,
+        icon = "",
+        signs = {
+          ERROR = " ",
+          WARN = " ",
+          INFO = " ",
+          HINT = " ",
         },
-        lualine_y = {
-          {
-            "filename",
-            file_status = true,
-            path = 0,
-            shorting_target = 70,
-          },
-          {
-            "filetype",
-            colored = true,
-            icon_only = true,
-          },
+      })
+      local lsp = MiniStatusline.section_lsp({ trunc_width = 0 })
+      local icon_highlights = {
+        [" "] = "DiagnosticError",
+        [" "] = "DiagnosticWarn",
+        [" "] = "DiagnosticHint",
+      }
+
+      return MiniStatusline.combine_groups({
+        { hl = mode_hl, strings = { mode } },
+        { hl = "MiniStatuslineDevinfo", strings = { get_location() } },
+        "%<", -- Mark general truncate point
+        { hl = "MiniStatuslineFilename", strings = {} },
+        "%=", -- End left alignment
+        {
+          hl = "MiniStatuslineFilename",
+          strings = { color_str_with_count(diagnostics, icon_highlights, "MiniStatuslineFilename"), lsp },
         },
-        lualine_z = {},
+        { hl = "MiniStatuslineFileinfo", strings = { get_filename(), get_fileicon() } },
+      })
+    end
+
+    local function get_inactive_content()
+      return MiniStatusline.combine_groups({
+        "%=", -- End left alignment
+        { hl = "MiniStatuslineInactive", strings = { get_filename() } },
+      })
+    end
+
+    MiniStatusline.setup({
+      content = {
+        active = get_content,
+        inactive = get_inactive_content,
       },
-      inactive_sections = {
-        lualine_a = {},
-        lualine_b = {},
-        lualine_c = {},
-        lualine_x = {},
-        lualine_y = {
-          {
-            "filetype",
-            colored = false,
-            icon_only = true,
-          },
-          {
-            "filename",
-            file_status = true,
-            path = 0,
-            shorting_target = 70,
-          },
-        },
-        lualine_z = {},
-      },
-      tabline = {
-        lualine_a = { "tabs" },
-        lualine_b = { "branch", "diff" },
-        lualine_c = {},
-        lualine_x = {
-          SessionStatus,
-        },
-        lualine_y = {
-          { "encoding" },
-          { "fileformat" },
-          {
-            "filetype",
-            icon = { align = "right" },
-          },
-        },
-        lualine_z = {},
-      },
-      winbar = {
-        lualine_a = {},
-        lualine_b = {},
-        lualine_c = {},
-        lualine_x = {},
-        lualine_y = {},
-        lualine_z = {},
-      },
-      inactive_winbar = {
-        lualine_a = {},
-        lualine_b = {},
-        lualine_c = {},
-        lualine_x = {},
-        lualine_y = {},
-        lualine_z = {},
-      },
-      extensions = {
-        "quickfix",
-        "man",
-        "nvim-dap-ui",
-        "trouble",
-      },
+      use_icons = true,
     })
+
+    TablineFunction = function()
+      local git = MiniStatusline.section_git({ trunc_width = 0 })
+      local fileinfo = MiniStatusline.section_fileinfo({ trunc_width = 0 })
+      local diff = MiniStatusline.section_diff({ trunc_width = 0, icon = "" })
+      local diff_highlights = {
+        ["#"] = "Added",
+        ["~"] = "Changed",
+        ["-"] = "Removed",
+      }
+
+      return MiniStatusline.combine_groups({
+        { hl = "MiniStatuslineDevinfo", strings = { get_tabs() } },
+        { hl = "MiniStatuslineDevinfo", strings = { git } },
+        {
+          hl = "MiniStatuslineFilename",
+          strings = { color_str_with_count(diff, diff_highlights, "MiniStatuslineFilename") },
+        },
+        "%=", -- End left alignment
+        { hl = "MiniStatuslineFilename", strings = { get_session() } },
+        { hl = "MiniStatuslineFileinfo", strings = { fileinfo } },
+      })
+    end
+    vim.go.tabline = "%{%v:lua.TablineFunction()%}"
   end,
 })
 
@@ -153,7 +183,6 @@ table.insert(plugins, {
       },
       integrations = {
         map.gen_integration.builtin_search({ search = "InvSearch" }),
-        map.gen_integration.diff(),
         map.gen_integration.diagnostic(),
       },
     })

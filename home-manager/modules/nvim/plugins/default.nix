@@ -83,8 +83,6 @@ in
     blink-ripgrep-nvim
 
     # visuals
-    # TODO: look at https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-statusline.md
-    lualine-nvim
     onedark-nvim
 
     # text manipulation
@@ -98,7 +96,6 @@ in
 
     # situational
     yazi-nvim
-    # add https://github.com/folke/snacks.nvim/blob/main/docs/lazygit.md
     todo-comments-nvim
     qf-nvim
 
