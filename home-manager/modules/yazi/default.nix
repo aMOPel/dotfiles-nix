@@ -64,7 +64,7 @@ in
       "git" = git;
       "chmod" = chmod;
       # "sudo-demo" = my-sudo-demo;
-      "relative-motions" = relative-motions;
+      "relative-motions" = relative-motions; # TODO: plugin broken
       "compress" = compress;
       "copy-file-contents" = "${copy-file-contents}/copy-file-contents.yazi";
       "mediainfo" = mediainfo;
