@@ -50,12 +50,25 @@ table.insert(plugins, {
     end
 
     local function get_filename()
-      return "%t"
+      return "%t%r%m"
     end
 
     local function get_fileicon()
       local icon, hl = MiniIcons.get("filetype", vim.bo.filetype)
       return string.format("%%#%s#%s%%*", hl, icon)
+    end
+
+    local function get_fileinfo()
+      local encoding = vim.bo.fileencoding or vim.bo.encoding
+      local format = vim.bo.fileformat
+
+      local map = {
+        dos = "crlf",
+        unix = "lf",
+        mac = "cr",
+      }
+      local filetype = vim.bo.filetype
+      return string.format("%s %s (%s) %s", encoding, format, map[format], filetype)
     end
 
     local function get_location()
@@ -81,8 +94,18 @@ table.insert(plugins, {
       local result = {}
 
       for i, tab in ipairs(tabs) do
+        local modified = false
+        for _, win in ipairs(vim.api.nvim_tabpage_list_wins(tab)) do
+          local buf = vim.api.nvim_win_get_buf(win)
+
+          if vim.bo[buf].modified then
+            modified = true
+            break
+          end
+        end
         local hl = tab == current and "MiniStatuslineModeNormal" or "MiniStatuslineInactive"
-        table.insert(result, "%" .. i .. "T%#" .. hl .. "# " .. i .. " ")
+        local m_str = modified and "[+]" or ""
+        table.insert(result, "%" .. i .. "T%#" .. hl .. "# " .. m_str .. i .. " ")
       end
       table.insert(result, "%#TabLineFill#")
 
@@ -118,7 +141,10 @@ table.insert(plugins, {
           hl = "MiniStatuslineFilename",
           strings = { color_str_with_count(diagnostics, icon_highlights, "MiniStatuslineFilename"), lsp },
         },
-        { hl = "MiniStatuslineFileinfo", strings = { get_filename(), get_fileicon() } },
+        {
+          hl = "MiniStatuslineFileinfo",
+          strings = { get_filename(), get_fileicon() },
+        },
       })
     end
 
@@ -139,7 +165,6 @@ table.insert(plugins, {
 
     TablineFunction = function()
       local git = MiniStatusline.section_git({ trunc_width = 0 })
-      local fileinfo = MiniStatusline.section_fileinfo({ trunc_width = 0 })
       local diff = MiniStatusline.section_diff({ trunc_width = 0, icon = "" })
       local diff_highlights = {
         ["#"] = "Added",
@@ -156,7 +181,7 @@ table.insert(plugins, {
         },
         "%=", -- End left alignment
         { hl = "MiniStatuslineFilename", strings = { get_session() } },
-        { hl = "MiniStatuslineFileinfo", strings = { fileinfo } },
+        { hl = "MiniStatuslineFileinfo", strings = { get_fileinfo() } },
       })
     end
     vim.go.tabline = "%{%v:lua.TablineFunction()%}"
