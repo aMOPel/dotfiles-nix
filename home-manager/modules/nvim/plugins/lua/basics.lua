@@ -80,3 +80,20 @@ table.insert(plugins, {
     end, { desc = "start new local session" })
   end,
 })
+
+table.insert(plugins, {
+  name = "clever-f.vim",
+  setup = function()
+    vim.g.clever_f_across_no_line = 1
+    vim.g.clever_f_ignore_case = 0
+    vim.g.clever_f_smart_case = 0
+    vim.cmd([[highlight CleverFTargets cterm=bold ctermfg=9 gui=bold guifg=Red]])
+    vim.g.clever_f_mark_char_color = "CleverFTargets"
+    vim.g.clever_f_mark_direct = 1
+    vim.cmd([[
+      map ; <Plug>(clever-f-repeat-forward)
+      map , <Plug>(clever-f-repeat-back)
+    ]])
+  end,
+  config = function() end,
+})

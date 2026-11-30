@@ -41,18 +41,6 @@ let
     meta.homepage = "https://github.com/justinmk/vim-ipmotion";
   };
 
-  vim-shot-f = pkgs.vimUtils.buildVimPlugin {
-    pname = "vim-shot-f";
-    version = "2024-06-04";
-    src = pkgs.fetchFromGitHub {
-      owner = "deris";
-      repo = "vim-shot-f";
-      rev = "eea71d2a1038aa87fe175de9150b39dc155e5e7f";
-      sha256 = "sha256-iAPvIs/lhW+w5kFTZKaY97D/kfCGtqKrJVFvZ8cHu+c=";
-    };
-    meta.homepage = "https://github.com/deris/vim-shot-f";
-  };
-
   vim-yoink = pkgs.vimUtils.buildVimPlugin {
     pname = "vim-yoink";
     version = "2024-06-04";
@@ -74,8 +62,8 @@ in
     # basics
     vim-matchup
     vim-cutlass
-    vim-shot-f
     vim-ipmotion
+    clever-f-vim
 
     friendly-snippets
 
@@ -102,7 +90,7 @@ in
     # giveitashot
     # TODO: look at minimax distro https://github.com/nvim-mini/MiniMax
     # TODO: look at lazyvim distro https://github.com/LazyVim/LazyVim
-    # TODO: fix bug with `Sf` vim-shot-f
+    # TODO: get file changed indicator in tab and statusline
   ];
 
   extraConfig =

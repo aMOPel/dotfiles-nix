@@ -26,12 +26,12 @@ table.insert(plugins, {
     vim.g.subversivePreserveCursorPosition = 1
 
     vim.keymap.set({ "n", "x" }, "S", "<plug>(SubversiveSubstitute)", { desc = "substitute with register" })
-    vim.keymap.set("n", "SS", "<plug>(SubversiveSubstituteLine)", { desc = "substitute whole line" })
+    -- NOTE: can't use `SS` because of weird interaction with clever-f and mini.map
+    -- overloading `S`, makes it wait until it properly triggers its `g@` operator pending mode.
+    -- if that doesn't happen, `Sf<char>` will throw an error if mini.map is on
+    vim.keymap.set("n", "gS", "<plug>(SubversiveSubstituteLine)", { desc = "substitute whole line" })
     vim.keymap.set("x", "P", "<plug>(SubversiveSubstitute)", { desc = "substitute with register" })
     vim.keymap.set("x", "p", "<plug>(SubversiveSubstitute)", { desc = "substitute with register" })
-
-    vim.keymap.set({ "n", "x" }, "R", "<plug>(SubversiveSubvertRange)", { desc = "camel case word forward" })
-    vim.keymap.set("n", "RR", "<plug>(SubversiveSubvertWordRange)", { desc = "camel case word forward" })
   end,
   config = function() end,
 })
