@@ -167,7 +167,7 @@ table.insert(plugins, {
       local git = MiniStatusline.section_git({ trunc_width = 0 })
       local diff = MiniStatusline.section_diff({ trunc_width = 0, icon = "" })
       local diff_highlights = {
-        ["#"] = "Added",
+        ["+"] = "Added",
         ["~"] = "Changed",
         ["-"] = "Removed",
       }
