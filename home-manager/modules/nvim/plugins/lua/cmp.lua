@@ -41,6 +41,11 @@ table.insert(plugins, {
         window = { show_documentation = false },
       },
       cmdline = {
+        keymap = {
+          preset = "none",
+          ["<C-n>"] = { "select_next", "fallback" },
+          ["<C-p>"] = { "select_prev", "fallback" },
+        },
         completion = {
           list = { selection = { preselect = false, auto_insert = true } },
           menu = { auto_show = true },
