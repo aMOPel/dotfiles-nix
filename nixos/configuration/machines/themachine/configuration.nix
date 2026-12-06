@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   ...
 }:
 {
@@ -16,11 +17,14 @@
   myModules.home-manager.enable = true;
 
   boot.loader.timeout = 15;
-  services.gnome.gnome-keyring.enable = lib.mkForce false;
+  services.gnome.gnome-keyring.enable = lib.mkForce true;
   hardware.bluetooth.enable = true;
   # trust homelab-one root cert on this machine
   security.pki.certificateFiles = [
     ../homelab-one/certificates/root-ca.crt
+  ];
+  environment.systemPackages = with pkgs; [
+    eduvpn-client
   ];
 
   # Copy the NixOS configuration file and link it from the resulting system
