@@ -25,11 +25,7 @@ let
       isort = enable;
       rustfmt = enable;
       shfmt = enable;
-      dockfmt = enable // {
-        excludes = [
-          "*.lua"
-        ];
-      };
+      dockfmt = enable;
       taplo = enable;
     };
 
@@ -92,11 +88,17 @@ let
       ];
       rustfmt.includes = [ "*.rs" ];
       shfmt.includes = [ "*.sh" ];
-      dockfmt.includes = [
-        "Dockerfile"
-        "*.Dockerfile"
-        "Dockerfile.*"
-      ];
+      dockfmt = {
+        includes = [
+          "Dockerfile"
+          "*.Dockerfile"
+          "Dockerfile.*"
+        ];
+
+        excludes = [
+          "*.lua"
+        ];
+      };
       taplo.includes = [ ".toml" ];
       air.includes = [ ".r" ];
     };

@@ -97,6 +97,7 @@ in
     + builtins.readFile ./lua/snacks.lua
     + builtins.readFile ./lua/basics.lua
     + builtins.readFile ./lua/cmp.lua
+    + builtins.readFile ./lua/fmt.lua
     + builtins.readFile ./lua/visuals.lua
     + builtins.readFile ./lua/situational.lua
     + builtins.readFile ./lua/text_manipulation.lua

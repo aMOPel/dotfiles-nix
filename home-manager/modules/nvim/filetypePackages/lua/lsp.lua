@@ -96,20 +96,5 @@ local setup_linters = function()
   })
 end
 
-local setup_formatter = function()
-  function wrap_cmd(cmd)
-    return function()
-      local view = vim.fn.winsaveview()
-      vim.cmd("silent keepjumps keepmarks " .. cmd)
-      vim.cmd("normal! zz")
-      vim.fn.winrestview(view)
-    end
-  end
-
-  -- INFO: only formatting selected lines, just doesn't work well, formatter parsers often need context of whole file to format properly
-  vim.keymap.set({ "n", "v" }, "gq", wrap_cmd("%!treefmt --stdin --quiet %"), { desc = "format whole file" })
-end
-
 setup_lsps()
 setup_linters()
-setup_formatter()
