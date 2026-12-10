@@ -16,10 +16,11 @@
   myModules.home-manager.enable = true;
   myModules.steam.enable = false;
 
-  services.gnome.gnome-keyring.enable = lib.mkForce false;
+  services.gnome.gnome-keyring.enable = lib.mkForce true;
 
   environment.systemPackages = with pkgs; [
     cacert
+    eduvpn-client
   ];
 
   security.pki.certificateFiles = [
